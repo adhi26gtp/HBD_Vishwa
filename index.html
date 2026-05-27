@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Vishwa Priya 💜 | Your BTS ARMY Galaxy</title>
+  <meta name="description" content="A magical, interactive 7-page birthday tribute for my wonderful sister, Vishwa Priya. Fusing deep sibling love with the soul of a true BTS ARMY member.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for crisp modern icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Standard CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Canvas Background for Cosmic Particle Effect (Persists across scrolling) -->
+  <canvas id="cosmic-canvas"></canvas>
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- BACKGROUND MUSIC CONTROLLER -->
+  <div class="audio-control-bar" id="audioContainer">
+    <button class="audio-toggle" id="audioToggle" aria-label="Toggle Music">
+      <i class="fa-solid fa-music"></i>
+      <span class="audio-status-text">Play BTS Melody 💜</span>
+    </button>
+  </div>
+
+  <!-- STICKY HEADER & NAVIGATION -->
+  <header class="glass-nav">
+    <div class="nav-container">
+      <a href="#page1" class="logo">
+        <span class="logo-text">Vishwa's Mikrokosmos</span>
+        <span class="logo-emoji">💜</span>
+      </a>
+      
+      <!-- Hamburger Menu (Mobile responsive) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="#page1" class="nav-link active">Home</a></li>
+          <li><a href="#page2" class="nav-link">About Her</a></li>
+          <li><a href="#page3" class="nav-link">My Wishes</a></li>
+          <li><a href="#page4" class="nav-link">BTS Love</a></li>
+          <li><a href="#page5" class="nav-link">Gallery</a></li>
+          <li><a href="#page6" class="nav-link">Message</a></li>
+          <li><a href="#page7" class="nav-link">Surprise</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="nav-progress-line" id="navProgress"></div>
+  </header>
+
+  <!-- FLOATING NAVIGATION DOTS (RIGHT EDGE) -->
+  <div class="dot-navigation" id="dotNav">
+    <a href="#page1" class="dot active" data-tooltip="Home"></a>
+    <a href="#page2" class="dot" data-tooltip="About Her"></a>
+    <a href="#page3" class="dot" data-tooltip="My Wishes"></a>
+    <a href="#page4" class="dot" data-tooltip="BTS Love"></a>
+    <a href="#page5" class="dot" data-tooltip="Gallery"></a>
+    <a href="#page6" class="dot" data-tooltip="Message"></a>
+    <a href="#page7" class="dot" data-tooltip="Surprise"></a>
+  </div>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" title="Back to top" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ======================== MAIN 7 PAGES ======================== -->
+  <main class="page-container">
+
+    <!-- PAGE 1: WELCOME HERO PAGE -->
+    <section id="page1" class="section hero-section active-section">
+      <div class="hero-content text-center">
+        <div class="welcome-badge fade-in-delay-1">TO MY DEAREST SISTER</div>
+        
+        <h1 class="hero-title title-glow fade-in-delay-2">
+          Happy Birthday <br><span class="gradient-text">Vishwa Priya</span> 🎂
+        </h1>
+        
+        <p class="hero-subtitle fade-in-delay-3">
+          From Your Loving Brother & Fellow BTS ARMY
+        </p>
+        
+        <div class="animated-emoji-container fade-in-delay-3">
+          <span class="bouncing-heart">💜</span>
+          <span class="bouncing-star">⭐</span>
+          <span class="bouncing-heart">💜</span>
+        </div>
+
+        <div class="hero-cta-group fade-in-delay-4">
+          <a href="#page2" class="btn btn-primary ripple-btn" id="startBtn">
+            Start the Celebration <i class="fa-solid fa-chevron-right btn-icon"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator Arrow -->
+      <a href="#page2" class="scroll-down-indicator" aria-label="Scroll down">
+        <span class="arrow-dot"></span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </section>
+
+
+    <!-- PAGE 2: ABOUT HER SECTION -->
+    <section id="page2" class="section about-section">
+      <div class="section-container">
+        <h2 class="section-title text-center" id="aboutHerHeading">
+          Who You Are <span class="accent-color">✨</span>
+        </h2>
+        <p class="section-subtitle text-center">Discovering the magic behind your beautiful spirit</p>
+
+        <div class="grid grid-2col about-grid">
+          <!-- Left side: Image with circular glowing pulsing border -->
+          <div class="about-image-wrapper scroll-reveal-left">
+            <div class="pulsing-border-glow">
+              <div class="pulsing-inner-ring"></div>
+              <img src="assets/sister.png" alt="Vishwa Priya" class="sister-img" id="sisterPortrait">
+            </div>
+            <!-- Interactive Love Heart Counter -->
+            <div class="heart-counter-card glass-panel">
+              <button class="heart-pulse-btn" id="heartCounterBtn" aria-label="Send Love">
+                <i class="fa-solid fa-heart"></i>
+              </button>
+              <div class="heart-counter-text">
+                <span class="counter-num" id="loveCount">20</span>
+                <span class="counter-label">Sister Love Sparks Sent!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Content -->
+          <div class="about-details scroll-reveal-right">
+            <div class="glass-panel about-card">
+              <h3 class="about-tagline gradient-text">Kind, Creative, and Beautiful Soul</h3>
+              
+              <blockquote class="italic-quote">
+                "There is a beautiful galaxy within you, just like the song Mikrokosmos. You have your own light, and it shines brighter than you know."
+              </blockquote>
+
+              <p class="about-text" id="aboutParagraph">
+                You have always been the shining star in our family, bringing warmth, laughter, and an energetic spark that lights up even the darkest days. Your kindness towards everyone and your unshakeable determination are qualities I admire daily. Your smile makes the hardest situations feel easy, and I'm incredibly proud to call myself your brother.
+              </p>
+
+              <!-- Hidden expanded content toggled by Read More -->
+              <div class="expanded-about-text" id="expandedAboutText">
+                <p class="about-text highlight-border">
+                  <strong>Why I Admire You:</strong> I admire you because you never give up, you chase your dreams with pure passion, and you always protect the ones you love. You face challenges with a grace that is far beyond your years.
+                </p>
+                <p class="about-text highlight-border">
+                  <strong>Favorite Memory:</strong> Remember when we spent the entire night streaming the BTS concert, crying, laughing, and singing along at 3 AM? That's when I realized how beautiful your passion is, and how lucky we are to share this special bond.
+                </p>
+              </div>
+
+              <div class="about-actions">
+                <button class="btn btn-secondary" id="readMoreBtn">Read More <i class="fa-solid fa-plus btn-icon"></i></button>
+                <button class="btn btn-outline" id="shareLoveBtn">Share Wishes <i class="fa-solid fa-share-nodes btn-icon"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 3: MY WISHES FOR YOU -->
+    <section id="page3" class="section wishes-section">
+      <div class="section-container">
+        <h2 class="section-title text-center">My Wishes For You <span class="accent-color">💖</span></h2>
+        <p class="section-subtitle text-center">Six heartfelt dimensional blessings wrapped in starry gold and ARMY purple</p>
+
+        <!-- Grid layout of 6 cards -->
+        <div class="grid grid-3col wishes-grid scroll-reveal-fade">
+          
+          <!-- Wish Card 1: Health & Happiness -->
+          <div class="wish-card glass-panel wish-card-1" data-wish-id="1">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="wish-card-title">Health & Happiness</h3>
+            <p class="wish-card-desc">May your physical health flourish and your heart overflow with authentic, bubbling joy every single day of this new chapter.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+          <!-- Wish Card 2: Dreams Come True -->
+          <div class="wish-card glass-panel wish-card-2" data-wish-id="2">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <h3 class="wish-card-title">Dreams Come True</h3>
+            <p class="wish-card-desc">May all your deep aspirations, goals, and magical dreams materialize beautifully, guided by your immense talent and hard work.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+          <!-- Wish Card 3: Love & Family -->
+          <div class="wish-card glass-panel wish-card-3" data-wish-id="3">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-gifts"></i>
+            </div>
+            <h3 class="wish-card-title">Love & Family</h3>
+            <p class="wish-card-desc">May you always feel cocooned in the deep warmth of our family's unconditional love, surrounded by genuine, loyal friends.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+          <!-- Wish Card 4: Peace & Joy -->
+          <div class="wish-card glass-panel wish-card-4" data-wish-id="4">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-rainbow"></i>
+            </div>
+            <h3 class="wish-card-title">Peace & Joy</h3>
+            <p class="wish-card-desc">May quiet tranquility guard your mind in storms, and may life shower you with simple, breathtaking pockets of pure laughter.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+          <!-- Wish Card 5: Success & Growth -->
+          <div class="wish-card glass-panel wish-card-5" data-wish-id="5">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="wish-card-title">Success & Growth</h3>
+            <p class="wish-card-desc">May your academic and personal goals see phenomenal heights. Walk forward with courage and conquer all mountains ahead.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+          <!-- Wish Card 6: Endless Smiles -->
+          <div class="wish-card glass-panel wish-card-6" data-wish-id="6">
+            <div class="wish-icon-wrapper">
+              <i class="fa-solid fa-face-smile-beam"></i>
+            </div>
+            <h3 class="wish-card-title">Endless Smiles</h3>
+            <p class="wish-card-desc">May the smile that Taehyung inspires, and that lights up our entire home, remain completely unbroken through all your days.</p>
+            <span class="wish-card-tap">Tap to Expand <i class="fa-solid fa-expand"></i></span>
+          </div>
+
+        </div>
+
+        <!-- Button Section -->
+        <div class="wishes-action text-center">
+          <button class="btn btn-primary ripple-btn" id="makeWishBtn">
+            Make a Wish Together <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 4: OUR BTS CONNECTION -->
+    <section id="page4" class="section bts-section">
+      <div class="section-container">
+        <h2 class="section-title text-center">Our BTS Connection <span class="accent-color">💜</span></h2>
+        <p class="section-subtitle text-center">Two ARMY hearts bound by beautiful, world-changing melodies</p>
+
+        <!-- Dynamic Odometer Counter -->
+        <div class="odometer-container text-center scroll-reveal-fade">
+          <div class="odometer-card glass-panel">
+            <div class="odometer-val" id="armyOdometer">0</div>
+            <div class="odometer-label">Days Shared as Fellow BTS ARMY Members 💜</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2col bts-grid-top">
+          <!-- Section A: "Why I Love BTS" -->
+          <div class="bts-intro-card glass-panel scroll-reveal-left">
+            <h3 class="bts-subheading"><i class="fa-solid fa-heart-pulse icon-purple"></i> Why We Love BTS</h3>
+            <p class="bts-intro-text">
+              Our shared journey into the BTS universe brought us even closer as siblings. Through their melodies, we learned the true value of self-love, resilience, and compassion. Taehyung's (V) soulful voice in *Blue & Grey*, the cinematic depths of *Black Swan*, and the comforting message of *Life Goes On* have been soundtracks to our struggles and celebrations alike. It's a connection written in the stars of our own Mikrokosmos.
+            </p>
+          </div>
+
+          <!-- Section B: "BTS Wisdom" Quote slide -->
+          <div class="bts-wisdom-card glass-panel scroll-reveal-right">
+            <h3 class="bts-subheading"><i class="fa-solid fa-quote-left icon-purple"></i> Taehyung & BTS Wisdom</h3>
+            <div class="quote-slider">
+              <div class="quote-slide active" id="qSlide1">
+                <p class="bts-wisdom-quote">"Do you know what purple means? Purple is the last color of the rainbow. Purple means I will trust and love you for a long time."</p>
+                <span class="bts-wisdom-author">— V (Kim Taehyung) 💜</span>
+              </div>
+              <div class="quote-slide" id="qSlide2">
+                <p class="bts-wisdom-quote">"No matter who you are, where you’re from, your skin color, your gender identity: just speak yourself."</p>
+                <span class="bts-wisdom-author">— RM 💜</span>
+              </div>
+              <div class="quote-slide" id="qSlide3">
+                <p class="bts-wisdom-quote">"Like an echo in the forest, the day will return as if nothing happened. Yeah, life goes on like this again."</p>
+                <span class="bts-wisdom-author">— BTS (Life Goes On) 💜</span>
+              </div>
+              <div class="quote-slide" id="qSlide4">
+                <p class="bts-wisdom-quote">"Your light shines brightly in my dark night, like the stars that guide us through our own Mikrokosmos."</p>
+                <span class="bts-wisdom-author">— Sibling Connection 💜</span>
+              </div>
+            </div>
+            <div class="slider-controls">
+              <button class="slider-btn" id="prevQuote" aria-label="Previous Quote"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="slider-btn" id="nextQuote" aria-label="Next Quote"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2col bts-grid-bottom">
+          <!-- Section C: "Our Favorite Songs" -->
+          <div class="bts-songs-card glass-panel scroll-reveal-left">
+            <h3 class="bts-subheading"><i class="fa-solid fa-circle-play icon-purple"></i> Our Favorite Soundtracks</h3>
+            <p class="songs-intro">These are the tracks we keep on repeat. Click any track to reveal its beautiful lyrics snippet and dynamic story!</p>
+            
+            <div class="song-playlist">
+              
+              <!-- Track 1: Black Swan -->
+              <div class="song-item" data-song-idx="0">
+                <div class="song-item-left">
+                  <div class="song-play-icon"><i class="fa-solid fa-play"></i></div>
+                  <div class="song-details">
+                    <span class="song-title">Black Swan</span>
+                    <span class="song-album">Map of the Soul: 7</span>
+                  </div>
+                </div>
+                <div class="song-item-right">
+                  <span class="song-time">3:18</span>
+                  <button class="song-heart-btn" aria-label="Like Black Swan"><i class="fa-regular fa-heart"></i></button>
+                </div>
+              </div>
+
+              <!-- Track 2: Life Goes On -->
+              <div class="song-item" data-song-idx="1">
+                <div class="song-item-left">
+                  <div class="song-play-icon"><i class="fa-solid fa-play"></i></div>
+                  <div class="song-details">
+                    <span class="song-title">Life Goes On</span>
+                    <span class="song-album">BE</span>
+                  </div>
+                </div>
+                <div class="song-item-right">
+                  <span class="song-time">3:27</span>
+                  <button class="song-heart-btnLiked" aria-label="Unlike Life Goes On"><i class="fa-solid fa-heart liked-purple"></i></button>
+                </div>
+              </div>
+
+              <!-- Track 3: Mikrokosmos -->
+              <div class="song-item" data-song-idx="2">
+                <div class="song-item-left">
+                  <div class="song-play-icon"><i class="fa-solid fa-play"></i></div>
+                  <div class="song-details">
+                    <span class="song-title">Mikrokosmos</span>
+                    <span class="song-album">Map of the Soul: Persona</span>
+                  </div>
+                </div>
+                <div class="song-item-right">
+                  <span class="song-time">3:44</span>
+                  <button class="song-heart-btn" aria-label="Like Mikrokosmos"><i class="fa-regular fa-heart"></i></button>
+                </div>
+              </div>
+
+              <!-- Track 4: Blue & Grey (V's masterpiece) -->
+              <div class="song-item" data-song-idx="3">
+                <div class="song-item-left">
+                  <div class="song-play-icon"><i class="fa-solid fa-play"></i></div>
+                  <div class="song-details">
+                    <span class="song-title">Blue & Grey</span>
+                    <span class="song-album">BE (Produced by V)</span>
+                  </div>
+                </div>
+                <div class="song-item-right">
+                  <span class="song-time">4:14</span>
+                  <button class="song-heart-btn" aria-label="Like Blue & Grey"><i class="fa-regular fa-heart"></i></button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Section D: "BTS Connection Visual Timeline" -->
+          <div class="bts-timeline-card glass-panel scroll-reveal-right">
+            <h3 class="bts-subheading"><i class="fa-solid fa-timeline icon-purple"></i> Sibling & ARMY Timeline</h3>
+            <p class="timeline-intro">Click any milestone milestone year to see the memories we built alongside BTS!</p>
+            
+            <div class="timeline-wrapper">
+              <div class="timeline-line"></div>
+              
+              <!-- Timeline Year 1 -->
+              <div class="timeline-item" data-year="2013">
+                <div class="timeline-badge">2024</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-item-title">The Spark & V's Debut 🌟</h4>
+                  <p class="timeline-item-desc">BTS debuts! Taehyung is revealed as the secret member. The world begins to change, and we are just starting our childhood adventures together.</p>
+                </div>
+              </div>
+
+              <!-- Timeline Year 2 -->
+              <div class="timeline-item" data-year="2016">
+                <div class="timeline-badge">2025</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-item-title">Blood, Sweat & Tears Era 🩸</h4>
+                  <p class="timeline-item-desc">Vishwa Priya falls in love with V's iconic deep vocals! Sibling karaoke battles of 'BS&T' officially take over the house.</p>
+                </div>
+              </div>
+
+              <!-- Timeline Year 3 -->
+              <div class="timeline-item" data-year="2020">
+                <div class="timeline-badge">2025</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-item-title">Black Swan & Life Goes On 🦢</h4>
+                  <p class="timeline-item-desc">The pandemic strikes, but *Black Swan* and *Life Goes On* keep our spirits alive. We stream together, building an unbreakable sibling-ARMY shelter.</p>
+                </div>
+              </div>
+
+              <!-- Timeline Year 4 -->
+              <div class="timeline-item active-timeline-item" data-year="2026">
+                <div class="timeline-badge">2026</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-item-title">Chapter of 20 & Reunion! 🎉</h4>
+                  <p class="timeline-item-desc">Vishwa Priya turns 20! A major milestone birthday celebrating her evolution, accompanied by BTS's legendary comeback and reunion year.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 5: BIRTHDAY GALLERY -->
+    <section id="page5" class="section gallery-section">
+      <div class="section-container">
+        <h2 class="section-title text-center">Birthday Gallery <span class="accent-color">📸</span></h2>
+        <p class="section-subtitle text-center">Freezing beautiful memories in our timeless, glowing, purple-tinted frames</p>
+
+        <!-- Category Filters -->
+        <div class="gallery-filters text-center scroll-reveal-fade">
+          <button class="filter-btn active" data-filter="all">All Photos</button>
+          <button class="filter-btn" data-filter="childhood">Childhood</button>
+          <button class="filter-btn" data-filter="recent">Recent Moments</button>
+          <button class="filter-btn" data-filter="bts">BTS Vibe</button>
+          <button class="filter-btn" data-filter="family">Family Love</button>
+        </div>
+
+        <!-- Masonry Gallery Grid -->
+        <div class="gallery-grid scroll-reveal-fade">
+          
+          <!-- Image 1 -->
+          <div class="gallery-item" data-category="recent" data-img-src="assets/sister.png" data-caption="A beautiful portrait of Vishwa Priya, smiling under cozy purple lighting.">
+            <img src="assets/sister.png" alt="Vishwa Portrait" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">Recent Moments</span>
+              <h4 class="gallery-item-title">Shining Bright</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="gallery-item" data-category="childhood" data-img-src="assets/childhood.png" data-caption="Nostalgic memories of our sibling bond, playing happily with floating starry dreams.">
+            <img src="assets/childhood.png" alt="Childhood Memory" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">Childhood</span>
+              <h4 class="gallery-item-title">Sibling Bond</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+          <!-- Image 3 -->
+          <div class="gallery-item" data-category="bts" data-img-src="assets/bts.png" data-caption="A galaxy inspired tribute. In our Mikrokosmos, we shine together like stars.">
+            <img src="assets/bts.png" alt="BTS Vibe" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">BTS Vibe</span>
+              <h4 class="gallery-item-title">Purple Galaxy</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+          <!-- Image 4 -->
+          <div class="gallery-item" data-category="recent" data-img-src="assets/recent.png" data-caption="Stunning cozy setup under fairy lights with glowing celebratory candles.">
+            <img src="assets/recent.png" alt="Birthday Setup" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">Recent Moments</span>
+              <h4 class="gallery-item-title">Cozy Celebration</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+          <!-- Image 5 (Reuse sister image for Family category to populate beautifully) -->
+          <div class="gallery-item" data-category="family" data-img-src="assets/sister.png" data-caption="Celebrating milestones with deep warmth, family support, and ARMY power.">
+            <img src="assets/sister.png" alt="Family Moments" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">Family Love</span>
+              <h4 class="gallery-item-title">Togetness</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+          <!-- Image 6 (Reuse bts image for bts category to populate beautifully) -->
+          <div class="gallery-item" data-category="bts" data-img-src="assets/bts.png" data-caption="The magical purple light that V inspired. I purple you!">
+            <img src="assets/bts.png" alt="ARMY Ocean" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-cat">BTS Vibe</span>
+              <h4 class="gallery-item-title">I Purple You</h4>
+              <i class="fa-solid fa-magnifying-glass-plus zoom-icon"></i>
+            </div>
+            <div class="corner-glow"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 6: SPECIAL MESSAGE -->
+    <section id="page6" class="section message-section">
+      <div class="section-container">
+        <h2 class="section-title text-center">Special Message <span class="accent-color">💌</span></h2>
+        <p class="section-subtitle text-center">An emotional letter written from the depths of a brother's heart</p>
+
+        <div class="letter-layout">
+          <!-- Part 1: Handwritten Letter scroll -->
+          <div class="letter-card glass-panel scroll-reveal-fade">
+            <div class="letter-header">
+              <div class="letter-stamp"><i class="fa-solid fa-heart"></i></div>
+              <span class="letter-date" id="letterDate">May 28th, 2026</span>
+            </div>
+            
+            <!-- Typewriter letter body -->
+            <div class="letter-body cursive-font" id="typewriterLetter">
+              <!-- Dynamically populated via JS for awesome typewriter typing effect -->
+            </div>
+
+            <!-- Scroll indicator inside letter -->
+            <div class="letter-footer">
+              <span class="letter-signature cursive-font">— Your Loving Brother, Adhithian 💜</span>
+            </div>
+          </div>
+
+          <!-- Part 2: Words from the Heart takeaway bubbles -->
+          <div class="takeaways-section text-center">
+            <h3 class="message-subheading">Words from the Heart</h3>
+            <div class="grid grid-3col takeaway-grid">
+              
+              <div class="takeaway-bubble glass-panel scroll-reveal-fade" style="--anim-delay: 0.1s">
+                <i class="fa-solid fa-face-laugh-beam bubble-icon"></i>
+                <h4>You are Joyous</h4>
+                <p>Your silly laughter fills our home with absolute brightness. Never lose that spark!</p>
+              </div>
+
+              <div class="takeaway-bubble glass-panel scroll-reveal-fade" style="--anim-delay: 0.3s">
+                <i class="fa-solid fa-gem bubble-icon"></i>
+                <h4>You are Resilient</h4>
+                <p>Just like *Life Goes On* tells us, you face every dark day with courage and hope.</p>
+              </div>
+
+              <div class="takeaway-bubble glass-panel scroll-reveal-fade" style="--anim-delay: 0.5s">
+                <i class="fa-solid fa-feather-pointed bubble-icon"></i>
+                <h4>You are Unique</h4>
+                <p>You shine beautifully in your own frequency. You are a masterpiece, just like V's voice.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Part 3: Sibling Promises Checklist -->
+          <div class="promises-card glass-panel scroll-reveal-fade">
+            <h3 class="message-subheading text-center"><i class="fa-solid fa-handshake-angle icon-purple"></i> Sibling Promises to You</h3>
+            
+            <ul class="promises-list" id="promisesList">
+              <li class="promise-item">
+                <span class="promise-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="promise-text">To always stand as your fortress, protecting you in all phases of life.</span>
+              </li>
+              <li class="promise-item">
+                <span class="promise-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="promise-text">To listen to you talk about Taehyung (V) for hours, without complaining even once.</span>
+              </li>
+              <li class="promise-item">
+                <span class="promise-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="promise-text">To sing the off-key backing vocals whenever you stream *Life Goes On* or *Black Swan*.</span>
+              </li>
+              <li class="promise-item">
+                <span class="promise-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="promise-text">To support your dreams, celebrate your victories, and lift you up if you fall.</span>
+              </li>
+              <li class="promise-item">
+                <span class="promise-checkbox"><i class="fa-solid fa-check"></i></span>
+                <span class="promise-text">To love you unconditionally, as your sibling, through every galaxy we walk.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Utility Action Buttons -->
+          <div class="message-actions text-center scroll-reveal-fade">
+            <button class="btn btn-outline" id="copyMsgBtn" title="Copy letter to clipboard">
+              <i class="fa-solid fa-copy btn-icon"></i> Copy Letter
+            </button>
+            <button class="btn btn-outline" id="printMsgBtn" title="Print a clean letter format">
+              <i class="fa-solid fa-print btn-icon"></i> Print Letter
+            </button>
+            <button class="btn btn-outline" id="emailMsgBtn" title="Send a copy to email">
+              <i class="fa-solid fa-envelope btn-icon"></i> Email Sibling
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 7: BIRTHDAY SURPRISE / CELEBRATION -->
+    <section id="page7" class="section surprise-section">
+      <div class="section-container">
+        
+        <!-- SECTION 1: COUNTDOWN TIMER OR BIRTHDAY CELEBRATION -->
+        <div class="celebration-hero text-center scroll-reveal-fade">
+          <div id="countdownWrapper" class="countdown-card glass-panel">
+            <h2 class="countdown-heading gradient-text" id="countdownHeader">Waiting for S-Day... ⏰</h2>
+            <div class="countdown-grid" id="countdownGrid">
+              
+              <div class="countdown-item">
+                <span class="count-number" id="cDays">00</span>
+                <span class="count-label">Days</span>
+              </div>
+              <div class="countdown-item">
+                <span class="count-number" id="cHours">00</span>
+                <span class="count-label">Hours</span>
+              </div>
+              <div class="countdown-item">
+                <span class="count-number" id="cMinutes">00</span>
+                <span class="count-label">Mins</span>
+              </div>
+              <div class="countdown-item">
+                <span class="count-number" id="cSeconds">00</span>
+                <span class="count-label">Secs</span>
+              </div>
+
+            </div>
+          </div>
+          
+          <!-- Live Active Birthday Announcement (Hidden by default, triggered on birthday check) -->
+          <div id="liveBdayAnnouncement" class="live-bday-banner glass-panel hidden">
+            <div class="star-burst">🎉</div>
+            <h2 class="bday-main-banner-title title-glow">HAPPY BIRTHDAY VISHWA PRIYA! 🎉</h2>
+            <p class="bday-main-banner-sub">TODAY IS FULLY YOUR DAY! CHASE YOUR MIKROKOSMOS! 💜</p>
+          </div>
+        </div>
+
+        <!-- SECTION 3: INTERACTIVE BIRTHDAY CAKE -->
+        <div class="cake-display text-center scroll-reveal-fade">
+          <div class="cake-interactive-container">
+            <h3 class="cake-prompt-text gradient-text" id="cakePrompt">Click to Blow the Candles & Make a Wish! 🕯️</h3>
+            
+            <!-- SVG Interactive Cake -->
+            <svg class="interactive-cake-svg" id="bdayCake" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cake Stand -->
+              <ellipse cx="150" cy="210" rx="100" ry="18" fill="#3f3f46" stroke="#52525b" stroke-width="2" />
+              <rect x="135" y="210" width="30" height="15" fill="#27272a" />
+              <ellipse cx="150" cy="225" rx="50" ry="10" fill="#27272a" />
+
+              <!-- Cake Base Layer (Vanilla and purple swirls) -->
+              <path d="M 60 140 Q 150 160 240 140 L 240 200 Q 150 220 60 200 Z" fill="#8b5cf6" opacity="0.85" />
+              <path d="M 60 140 Q 150 155 240 140 L 240 155 Q 150 170 60 155 Z" fill="#6d28d9" />
+              
+              <!-- Cake Top Layer (Pink frosting) -->
+              <path d="M 70 85 Q 150 105 230 85 L 230 142 Q 150 162 70 142 Z" fill="#ec4899" />
+              <!-- Cream Drips -->
+              <path d="M 70 85 q 20 15 40 0 q 20 18 40 0 q 20 15 40 0 q 20 15 40 0 L 230 115 Q 150 135 70 115 Z" fill="#f472b6" />
+              <ellipse cx="150" cy="85" rx="80" ry="18" fill="#f472b6" />
+
+              <!-- Candles -->
+              <!-- Candle Left -->
+              <rect x="110" y="45" width="8" height="35" rx="3" fill="#fbbf24" />
+              <path d="M 110 55 l 8 5 l -8 5 Z" fill="#f59e0b" />
+              <!-- Candle Center -->
+              <rect x="146" y="35" width="8" height="45" rx="3" fill="#fbbf24" />
+              <path d="M 146 45 l 8 5 l -8 5 Z" fill="#f59e0b" />
+              <!-- Candle Right -->
+              <rect x="182" y="45" width="8" height="35" rx="3" fill="#fbbf24" />
+              <path d="M 182 55 l 8 5 l -8 5 Z" fill="#f59e0b" />
+
+              <!-- Candle Flames (Flickering SVGs) -->
+              <!-- Flame Left -->
+              <path class="candle-flame active-flame" id="flameLeft" d="M 114 42 Q 109 30 114 20 Q 119 30 114 42 Z" fill="url(#flameGrad)" />
+              <!-- Flame Center -->
+              <path class="candle-flame active-flame" id="flameCenter" d="M 150 32 Q 145 20 150 10 Q 155 20 150 32 Z" fill="url(#flameGrad)" />
+              <!-- Flame Right -->
+              <path class="candle-flame active-flame" id="flameRight" d="M 186 42 Q 181 30 186 20 Q 191 30 186 42 Z" fill="url(#flameGrad)" />
+
+              <!-- Gradients for Flame -->
+              <defs>
+                <radialGradient id="flameGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="50%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div class="wish-blow-particles" id="wishBlowParticles"></div>
+          </div>
+        </div>
+
+        <!-- SECTION 4 & 6: CELEBRATION EFFECTS CONTROL PANEL -->
+        <div class="celebration-buttons text-center scroll-reveal-fade">
+          <h3 class="surprise-subheading gradient-text">ARMY Celebration Console</h3>
+          <p class="console-desc">Fire individual visual celebrations across your screen!</p>
+          
+          <div class="control-console-grid">
+            <button class="console-btn btn-purple" id="btnConfetti" data-effect="confetti">
+              <i class="fa-solid fa-wand-magic-sparkles icon-spin"></i> Party Time! (Confetti)
+            </button>
+            
+            <button class="console-btn btn-pink" id="btnHearts" data-effect="hearts">
+              <i class="fa-solid fa-heart beating-heart"></i> Send Love (Hearts)
+            </button>
+            
+            <button class="console-btn btn-gold" id="btnFireworks" data-effect="fireworks">
+              <i class="fa-solid fa-fireworks animate-pulse"></i> Fireworks Burst!
+            </button>
+            
+            <button class="console-btn btn-blue" id="btnBts" data-effect="music">
+              <i class="fa-solid fa-music note-bounce"></i> BTS Forever!
+            </button>
+            
+            <button class="console-btn btn-combined" id="btnAllEffects" data-effect="all">
+              <i class="fa-solid fa-bahai spinning-sun"></i> Love You Sis! (All Combined)
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION 2: BIRTHDAY WISHES WALL -->
+        <div class="wishes-wall-section scroll-reveal-fade">
+          <h3 class="surprise-subheading text-center gradient-text">Family Birthday Wishes Wall</h3>
+          <p class="wishes-wall-desc text-center">Heartwarming quotes and messages left for Vishwa Priya on her special day</p>
+          
+          <!-- Wishes Container -->
+          <div class="wishes-wall-container" id="wishesWall">
+            <!-- Wishes cards will render here dynamically from config + localStorage -->
+          </div>
+        </div>
+
+        <!-- SECTION 5: FINAL TRIBUTE MESSAGE -->
+        <div class="final-tribute text-center scroll-reveal-fade">
+          <h2 class="final-heading title-glow">Wishing You a Day Full of Love, Laughter & BTS Magic! 💜</h2>
+          <p class="final-sub">You are our spring day, and your light shines brighter than dynamite. Never forget to love yourself. 💜</p>
+          <span class="final-sig cursive-font">Love, Your Brother Adhithian & Sibling Crew 💜</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================== CUSTOM MODAL POPUPS ======================== -->
+
+  <!-- MODAL 1: EXPANED WISH DETAIL MODAL -->
+  <div class="modal-overlay" id="wishModal">
+    <div class="modal-card glass-panel slide-up-modal">
+      <button class="modal-close" id="wishModalClose" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content text-center">
+        <div class="modal-icon-glow" id="wishModalIcon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h3 class="modal-title gradient-text" id="wishModalTitle">Wish Title</h3>
+        <p class="modal-text" id="wishModalText">Detailed wish description goes here...</p>
+        <button class="btn btn-primary ripple-btn modal-dismiss" id="wishDismissBtn">Beautiful 💜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SONG PLAYER / LYRICS DETAILED DIALOG -->
+  <div class="modal-overlay" id="songModal">
+    <div class="modal-card glass-panel slide-up-modal song-modal-card">
+      <button class="modal-close" id="songModalClose" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content song-modal-layout">
+        
+        <div class="song-player-graphic">
+          <div class="album-vinyl" id="vinylRecord">
+            <img src="assets/bts.png" alt="Album Cover" class="vinyl-cover" id="songVinylCover">
+            <div class="vinyl-center"></div>
+          </div>
+          <div class="player-controls">
+            <div class="music-wave" id="musicWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button class="btn-player-play" id="modalPlayBtn" aria-label="Play/Pause">
+              <i class="fa-solid fa-circle-play"></i>
+            </button>
+            <h4 class="player-song-title" id="playerTitle">Song Title</h4>
+            <span class="player-song-album" id="playerAlbum">BE Album</span>
+          </div>
+        </div>
+
+        <div class="song-lyrics-wrapper">
+          <h3 class="lyrics-header gradient-text"><i class="fa-solid fa-music"></i> Song Concept & Lyrics</h3>
+          <p class="song-story-para" id="songStory">Track review goes here...</p>
+          
+          <div class="lyrics-box">
+            <blockquote class="lyrics-quote cursive-font" id="songLyrics">
+              "Lyrics snippet goes here..."
+            </blockquote>
+          </div>
+          <button class="btn btn-primary ripple-btn" id="songDismissBtn">Close Player 💜</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SUBMIT WISH FORM OVERLAY -->
+  <div class="modal-overlay" id="wishFormModal">
+    <div class="modal-card glass-panel slide-up-modal form-modal-card">
+      <button class="modal-close" id="wishFormClose" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content">
+        <h3 class="modal-title text-center gradient-text"><i class="fa-solid fa-pen-nib"></i> Write S-Day Wishes</h3>
+        <p class="modal-subtitle text-center">Your wish will be added to the live Celebration Wishes Wall on Page 7 instantly!</p>
+        
+        <form class="wish-form" id="submitWishForm">
+          <div class="form-group">
+            <label for="wishAuthor">Your Name / Relation:</label>
+            <input type="text" id="wishAuthor" required placeholder="e.g., Sibling, Cousin, Friend..." maxlength="30">
+          </div>
+          
+          <div class="form-group">
+            <label for="wishText">Your Heartfelt Wish for Vishwa Priya:</label>
+            <textarea id="wishText" required rows="4" placeholder="Write something inspiring, emotional, or ARMY-spirited!..." maxlength="300"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="wishEmoji">Select an Emblem Emoji:</label>
+            <select id="wishEmoji">
+              <option value="💜">💜 Purple Heart (ARMY Love)</option>
+              <option value="👑">👑 Crown (Milestone 20)</option>
+              <option value="🎂">🎂 Birthday Cake</option>
+              <option value="⭐">⭐ Shining Star</option>
+              <option value="🎵">🎵 Musical Note</option>
+              <option value="🎁">🎁 Birthday Gift</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary ripple-btn btn-block">
+            Submit S-Day Wish <i class="fa-solid fa-paper-plane btn-icon"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: FULLSCREEN LIGHTBOX FOR PHOTO GALLERY -->
+  <div class="lightbox-overlay" id="galleryLightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image"><i class="fa-solid fa-chevron-left"></i></button>
+    
+    <div class="lightbox-content">
+      <img src="assets/sister.png" alt="Zoomed Photo" id="lightboxImg">
+      <div class="lightbox-caption-bar">
+        <div class="lightbox-caption-left">
+          <span class="lightbox-index" id="lightboxIndex">1 of 6</span>
+          <p class="lightbox-caption" id="lightboxCaption">Caption description goes here...</p>
+        </div>
+        <div class="lightbox-caption-right">
+          <button class="lightbox-action-btn" id="btnDownloadImg" title="Save image mock"><i class="fa-solid fa-download"></i></button>
+          <button class="lightbox-action-btn" id="btnShareImg" title="Share mock"><i class="fa-solid fa-share-nodes"></i></button>
+        </div>
+      </div>
+    </div>
+    
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- TOAST FEEDBACK FLOATER (BOTTOM RIGHT) -->
+  <div class="toast-notification" id="toastNotification">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span class="toast-msg">Action performed successfully! 💜</span>
+  </div>
+
+  <!-- Audio element for background melody (uses standard royalty-free piano/music theme) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/birthday_melody.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- CDNs for particle, confetti, and canvas triggers -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <!-- JavaScript Operations -->
+  <script src="app.js"></script>
+</body>
+</html>
